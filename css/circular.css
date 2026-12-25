@@ -1,0 +1,88 @@
+/* ===== Smart Circular Generator ===== */
+.circ-layout { display: grid; grid-template-columns: 420px 1fr; gap: 22px; align-items: start; }
+
+.circ-form {
+  display: flex; flex-direction: column; gap: 14px;
+  position: sticky; top: calc(var(--topbar-h) + 16px);
+  max-height: calc(100vh - var(--topbar-h) - 32px); overflow-y: auto;
+}
+.circ-form h3 { font-size: 16px; font-weight: 700; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; font-weight: 600; }
+.field small { color: var(--text-muted); font-size: 12px; }
+.input, .textarea {
+  width: 100%; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 11px 13px; font-size: 14px; background: #fff; color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input:focus, .textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 4px var(--primary-soft); }
+.textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--accent); }
+.btn-outline:hover { background: var(--primary-soft); }
+.btn-sm { padding: 8px 12px; font-size: 13px; }
+.btn-danger { background: #fff; color: var(--danger); border: 1px solid #F3C5C7; }
+.btn-danger:hover { background: #FFF1F1; }
+
+/* ===== Paper preview ===== */
+.paper-wrap { background: #ECE8F7; border-radius: var(--radius); padding: 22px; overflow-x: auto; }
+.paper {
+  background: #fff; width: 794px; min-height: 1000px; margin: 0 auto;
+  padding: 44px 56px 56px; color: #111;
+  font-family: 'Times New Roman', Times, serif; font-size: 15.5px;
+  box-shadow: 0 10px 34px rgba(37, 33, 58, 0.18);
+}
+.lh { display: flex; align-items: center; gap: 14px; padding-bottom: 10px; border-bottom: 2px solid #111; }
+.lh-logo { width: 86px; height: 86px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.lh-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lh-logo.empty { border: 1.5px dashed #bbb; color: #aaa; font-size: 11px; border-radius: 50%; font-family: var(--font); }
+.lh-center { flex: 1; text-align: center; }
+.lh-name { font-size: 25px; font-weight: 700; line-height: 1.15; }
+.lh-sub { font-size: 21px; font-weight: 700; }
+.lh-tag { font-style: italic; font-size: 12.5px; margin-top: 2px; }
+.lh-addr { font-size: 12.5px; }
+.lh-appr { font-size: 11.5px; }
+
+.ref-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; font-weight: 700; }
+.c-title { text-align: center; text-decoration: underline; font-weight: 700; font-size: 18px; margin: 26px 0 16px; }
+.c-sub { font-weight: 700; margin-bottom: 10px; }
+.c-body p { margin: 0 0 12px; text-align: justify; text-indent: 36px; line-height: 1.6; }
+.c-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 14px; }
+.c-table th, .c-table td { border: 1px solid #111; padding: 6px 10px; text-align: left; vertical-align: top; }
+.c-sign { margin-top: 36px; display: flex; justify-content: flex-end; }
+.c-sign > div { text-align: center; min-width: 170px; font-weight: 700; }
+.c-sign .sign-space { height: 54px; }
+.c-copy { margin-top: 34px; font-weight: 700; }
+.c-copy ol { margin: 6px 0 0 24px; padding: 0; font-weight: 400; }
+
+/* ===== History ===== */
+.circ-history { margin-top: 20px; }
+.hist-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.hist-item:last-child { border-bottom: 0; }
+.hist-title { font-weight: 600; font-size: 14px; }
+.hist-meta { font-size: 12px; color: var(--text-muted); }
+
+@media (max-width: 1150px) {
+  .circ-layout { grid-template-columns: 1fr; }
+  .circ-form { position: static; max-height: none; }
+}
+@media (max-width: 560px) {
+  .row2 { grid-template-columns: 1fr; }
+  .paper-wrap { padding: 10px; }
+}
+
+/* ===== Print: only the paper ===== */
+@media print {
+  @page { size: A4; margin: 0; }
+  body { background: #fff; }
+  .sidebar, .topbar, .overlay, .circ-form, .circ-history, .toast-host { display: none !important; }
+  .main { margin: 0 !important; }
+  .view { padding: 0 !important; max-width: none; }
+  .circ-layout { display: block; }
+  .paper-wrap { padding: 0; background: none; border-radius: 0; overflow: visible; }
+  .paper { box-shadow: none; width: auto; min-height: 0; margin: 0; padding: 14mm 18mm; }
+  .lh-logo.empty { border-color: transparent; color: transparent; }
+  .view-enter > * { animation: none; }
+}

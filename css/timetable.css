@@ -1,0 +1,35 @@
+/* ===== Exam Timetable Generator ===== */
+.tt-box {
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 14px; background: #FCFBFF; display: flex; flex-direction: column; gap: 12px;
+}
+.tt-box h4 { margin: 0; font-size: 14px; font-weight: 700; }
+
+.tt-rows { display: flex; flex-direction: column; gap: 10px; }
+.tt-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff;
+}
+.tt-row .full { grid-column: 1 / -1; }
+.tt-row .tt-del { justify-self: end; }
+
+.tt-warn {
+  background: #FFF7E8; border: 1px solid #F6D9A8; color: #8A5A00;
+  border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; line-height: 1.5;
+}
+.tt-ok {
+  background: #EAF8F1; border: 1px solid #BFE6D2; color: #176B4A;
+  border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px;
+}
+
+.check-row { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.check-row input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* ===== Parts of the printed paper ===== */
+.c-class { font-weight: 700; margin: 4px 0 8px; }
+.c-instr { margin-top: 14px; }
+.c-instr h4 { margin: 0 0 6px; font-size: 15.5px; font-weight: 700; }
+.c-instr ol { margin: 0 0 12px 26px; padding: 0; }
+.c-instr li { margin-bottom: 4px; line-height: 1.5; text-align: justify; }
+.c-table td.nw { white-space: nowrap; }
+.c-closing { margin-top: 10px; text-align: justify; line-height: 1.6; text-indent: 36px; }
