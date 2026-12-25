@@ -1,0 +1,33 @@
+/* ===== Lesson Planner ===== */
+.lp-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.lp-form-grid .wide { grid-column: 1 / -1; }
+
+.lp-item {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 12px; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--border);
+}
+.lp-item:last-child { border-bottom: 0; }
+.lp-topic { font-weight: 700; font-size: 15px; }
+.lp-meta { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.5; }
+
+.st-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+.st-Planned { background: var(--primary-soft); color: var(--primary); }
+.st-Completed { background: #EAF8F1; color: #176B4A; }
+.st-Postponed { background: #FFF7E8; color: #8A5A00; }
+
+.progress { height: 10px; background: var(--primary-soft); border-radius: 999px; overflow: hidden; margin: 8px 0; }
+.progress > span {
+  display: block; height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+.lp-prog-row { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.lp-prog-row:last-child { border-bottom: 0; }
+
+/* The printable lesson plan is hidden on screen */
+.lp-paper-wrap { display: none; }
+
+@media print {
+  .lp-screen { display: none !important; }
+  .lp-paper-wrap { display: block !important; }
+  .lp-paper-wrap .paper { min-height: 0; }
+}

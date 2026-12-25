@@ -1,0 +1,13 @@
+EDUASSIST - AI-Powered Teacher Assistant (Prototype)
+
+How to open
+1. Keep this whole folder together.
+2. Double-click  index.html  (use Google Chrome or Microsoft Edge).
+3. The first time, example data (a class of 30 students, marks, attendance, circulars,
+   exam timetable, lesson plans, timetable allocation, discipline records) loads by itself.
+
+Good to know
+- Everything works on this computer, without internet. The data stays in this browser.
+- To print or save a PDF: use the Print / Save PDF buttons, and choose "Save as PDF".
+- To remove the example data: use the button at the bottom of the left menu.
+- Use the same browser each time. A different browser starts with its own empty data.

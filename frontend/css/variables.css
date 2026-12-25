@@ -1,0 +1,35 @@
+/* EDUASSIST design tokens. Change a value here and the whole app updates. */
+:root {
+  /* Brand colors */
+  --primary: #6C3CE9;
+  --secondary: #45208F;
+  --accent: #B99AFF;
+  --bg: #F8F7FC;
+  --card: #FFFFFF;
+  --text: #25213A;
+
+  /* Supporting colors */
+  --text-muted: #6F6A86;
+  --border: #ECE8F7;
+  --primary-soft: #F0EAFF;
+  --success: #1FA971;
+  --warning: #F2A33A;
+  --danger: #E5484D;
+
+  /* Typography */
+  --font: 'Inter', 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Shape and depth */
+  --radius-sm: 12px;
+  --radius: 18px;
+  --shadow-sm: 0 1px 3px rgba(69, 32, 143, 0.06);
+  --shadow: 0 8px 28px rgba(69, 32, 143, 0.08);
+  --shadow-lg: 0 18px 48px rgba(69, 32, 143, 0.18);
+
+  /* Layout */
+  --sidebar-w: 268px;
+  --topbar-h: 76px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}

@@ -1,0 +1,37 @@
+/* ===== Academic Management ===== */
+.ac-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.ac-row:last-child { border-bottom: 0; }
+.ac-entry { display: flex; align-items: center; gap: 14px; }
+.ac-input { width: 96px; text-align: center; }
+.ac-ab { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); }
+.ac-ab input { width: 16px; height: 16px; accent-color: var(--danger); }
+.ac-scroll { overflow-x: auto; }
+
+.grade {
+  display: inline-block; min-width: 34px; text-align: center; padding: 2px 8px;
+  border-radius: 8px; font-weight: 700; font-size: 12.5px;
+  background: var(--primary-soft); color: var(--primary);
+}
+.grade-O, .grade-Aplus { background: #EAF8F1; color: #176B4A; }
+.grade-B { background: #FFF7E8; color: #8A5A00; }
+.grade-RA, .grade-AB { background: #FFF1F1; color: var(--danger); }
+
+.trend { display: flex; align-items: flex-end; gap: 12px; height: 190px; padding-top: 8px; overflow-x: auto; }
+.trend-col {
+  flex: 1; min-width: 56px; display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-end; gap: 6px; height: 100%;
+}
+.trend-bar {
+  width: 100%; max-width: 44px; border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, var(--primary), var(--accent));
+}
+.trend-bar.low { background: linear-gradient(180deg, #F3A1A4, var(--danger)); }
+.trend-val { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.trend-lbl { font-size: 11.5px; color: var(--text-muted); text-align: center; word-break: break-word; }
+
+@media print {
+  .ac-no-print { display: none !important; }
+}
